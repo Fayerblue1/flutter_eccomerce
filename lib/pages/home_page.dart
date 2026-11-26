@@ -3,6 +3,7 @@ import 'package:flutter_eccomerce/components/menu_button.dart';
 import 'package:flutter_eccomerce/components/product_card.dart';
 import 'package:flutter_eccomerce/models/data_dummy.dart';
 import 'package:flutter_eccomerce/models/product_model.dart';
+import 'package:flutter_eccomerce/pages/cart_page.dart';
 import 'package:flutter_eccomerce/providers/product_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -40,6 +41,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) {
     final allProducts = ref.watch(productsProvider);
     final filteredProducts = _getFilteredProducts(allProducts);
+
 
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
@@ -208,9 +210,14 @@ class _HomePageState extends ConsumerState<HomePage> {
                       onTap: () {},
                     ),
                     _buildHeaderIconButton(
-                      icon: Icons.shopping_cart_outlined,
+                  
+                      icon :Icons.shopping_cart_outlined, 
                       badge: '1',
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(builder: (context) => const CartPage())
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -259,7 +266,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget _buildHeaderIconButton({
     required IconData icon,
     String? badge,
-    required VoidCallback onTap,
+    required VoidCallback onTap, 
   }) {
     return Stack(
       children: [
